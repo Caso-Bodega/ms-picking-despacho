@@ -39,7 +39,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/api/picking",
+        "url": "{{baseUrl}}/api/v1/picking",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"ordenId\": {{ordenId}}\n}",
@@ -72,7 +72,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/api/picking",
+        "url": "{{baseUrl}}/api/v1/picking",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"ordenId\": {{ordenId}}\n}",
@@ -105,7 +105,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/api/picking",
+        "url": "{{baseUrl}}/api/v1/picking",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"transportista\": \"Starken\"\n}",
@@ -133,7 +133,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/picking"
+        "url": "{{baseUrl}}/api/v1/picking"
       }
     },
     {
@@ -152,7 +152,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/picking?estado=EN_PREPARACION"
+        "url": "{{baseUrl}}/api/v1/picking?estado=EN_PREPARACION"
       }
     },
     {
@@ -171,7 +171,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/picking?estado=PERDIDO"
+        "url": "{{baseUrl}}/api/v1/picking?estado=PERDIDO"
       }
     },
     {
@@ -190,7 +190,7 @@
       "request": {
         "method": "POST",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}/despachar"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}/despachar"
       }
     },
     {
@@ -210,7 +210,7 @@
       "request": {
         "method": "POST",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}/confirmar-empaque"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}/confirmar-empaque"
       }
     },
     {
@@ -229,7 +229,7 @@
       "request": {
         "method": "POST",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}/despachar"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}/despachar"
       }
     },
     {
@@ -253,7 +253,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}",
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"transportista\": \"Starken\"\n}",
@@ -283,7 +283,7 @@
       "request": {
         "method": "POST",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}/despachar"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}/despachar"
       }
     },
     {
@@ -302,7 +302,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId}}"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId}}"
       }
     },
     {
@@ -321,7 +321,7 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/999999999999"
+        "url": "{{baseUrl}}/api/v1/picking/999999999999"
       }
     },
     {
@@ -345,7 +345,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/api/picking",
+        "url": "{{baseUrl}}/api/v1/picking",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"ordenId\": {{ordenId2}},\n  \"transportista\": \"Chilexpress\"\n}",
@@ -373,7 +373,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/api/picking/{{ordenId2}}"
+        "url": "{{baseUrl}}/api/v1/picking/{{ordenId2}}"
       }
     }
   ],
