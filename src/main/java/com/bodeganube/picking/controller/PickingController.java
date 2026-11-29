@@ -28,7 +28,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
  * Los despachos se identifican por el id de la orden de ms-ordenes.
  */
 @RestController
-@RequestMapping("/api/picking")
+@RequestMapping("/api/v1/picking")
 public class PickingController {
 
     private final DespachoService despachoService;

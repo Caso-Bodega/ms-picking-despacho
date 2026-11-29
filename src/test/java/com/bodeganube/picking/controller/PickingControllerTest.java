@@ -39,17 +39,17 @@ class PickingControllerTest {
     void crearDespachoValidoDevuelve201ConLocation() throws Exception {
         when(despachoService.crear(any(CrearDespachoRequest.class))).thenReturn(respuesta(EstadoDespacho.EN_PREPARACION));
 
-        mockMvc.perform(post("/api/picking")
+        mockMvc.perform(post("/api/v1/picking")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"ordenId\":10,\"transportista\":\"Starken\"}"))
                 .andExpect(status().isCreated())
-                .andExpect(header().string("Location", endsWith("/api/picking/10")))
+                .andExpect(header().string("Location", endsWith("/api/v1/picking/10")))
                 .andExpect(jsonPath("$.estado").value("EN_PREPARACION"));
     }
 
     @Test
     void crearDespachoSinOrdenDevuelve400() throws Exception {
-        mockMvc.perform(post("/api/picking")
+        mockMvc.perform(post("/api/v1/picking")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"transportista\":\"Starken\"}"))
                 .andExpect(status().isBadRequest())
@@ -61,14 +61,14 @@ class PickingControllerTest {
         when(despachoService.obtener(99L))
                 .thenThrow(new RecursoNoEncontradoException("No existe registro de picking para la orden 99"));
 
-        mockMvc.perform(get("/api/picking/99"))
+        mockMvc.perform(get("/api/v1/picking/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.mensaje").value("No existe registro de picking para la orden 99"));
     }
 
     @Test
     void listarConEstadoInvalidoDevuelve400() throws Exception {
-        mockMvc.perform(get("/api/picking").param("estado", "PERDIDO"))
+        mockMvc.perform(get("/api/v1/picking").param("estado", "PERDIDO"))
                 .andExpect(status().isBadRequest());
     }
 
@@ -77,14 +77,14 @@ class PickingControllerTest {
         when(despachoService.despachar(10L))
                 .thenThrow(new ReglaNegocioException("Solo se puede despachar una orden empacada"));
 
-        mockMvc.perform(post("/api/picking/10/despachar"))
+        mockMvc.perform(post("/api/v1/picking/10/despachar"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status").value(409));
     }
 
     @Test
     void eliminarDevuelve204() throws Exception {
-        mockMvc.perform(delete("/api/picking/10"))
+        mockMvc.perform(delete("/api/v1/picking/10"))
                 .andExpect(status().isNoContent());
 
         verify(despachoService).eliminar(10L);
