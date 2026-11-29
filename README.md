@@ -51,13 +51,13 @@ identifican por el id de la orden.
 
 | Método | Ruta | Qué hace | Respuestas |
 |---|---|---|---|
-| GET | `/api/picking` | Lista despachos; filtro opcional `?estado=EMPACADO` | 200, 400 si el estado no existe |
-| GET | `/api/picking/{ordenId}` | Obtiene el despacho de una orden | 200, 404 |
-| POST | `/api/picking` | Abre el picking: `{"ordenId": 10, "transportista": "Starken"}` | 201 con `Location`, 400, 409 si ya existe |
-| PUT | `/api/picking/{ordenId}` | Asigna o cambia el transportista | 200, 400, 404, 409 si ya se despachó |
-| DELETE | `/api/picking/{ordenId}` | Elimina el registro de picking | 204, 404, 409 si ya se despachó |
-| POST | `/api/picking/{ordenId}/confirmar-empaque` | Pasa a `EMPACADO` | 200, 404, 409 |
-| POST | `/api/picking/{ordenId}/despachar` | Genera el tracking y pasa a `DESPACHADO` | 200, 404, 409 |
+| GET | `/api/v1/picking` | Lista despachos; filtro opcional `?estado=EMPACADO` | 200, 400 si el estado no existe |
+| GET | `/api/v1/picking/{ordenId}` | Obtiene el despacho de una orden | 200, 404 |
+| POST | `/api/v1/picking` | Abre el picking: `{"ordenId": 10, "transportista": "Starken"}` | 201 con `Location`, 400, 409 si ya existe |
+| PUT | `/api/v1/picking/{ordenId}` | Asigna o cambia el transportista | 200, 400, 404, 409 si ya se despachó |
+| DELETE | `/api/v1/picking/{ordenId}` | Elimina el registro de picking | 204, 404, 409 si ya se despachó |
+| POST | `/api/v1/picking/{ordenId}/confirmar-empaque` | Pasa a `EMPACADO` | 200, 404, 409 |
+| POST | `/api/v1/picking/{ordenId}/despachar` | Genera el tracking y pasa a `DESPACHADO` | 200, 404, 409 |
 
 Todas las respuestas de error tienen el mismo formato:
 ```json
@@ -66,7 +66,7 @@ Todas las respuestas de error tienen el mismo formato:
   "status": 409,
   "error": "Conflict",
   "mensaje": "Solo se puede despachar una orden empacada; estado actual: EN_PREPARACION",
-  "ruta": "/api/picking/10/despachar"
+  "ruta": "/api/v1/picking/10/despachar"
 }
 ```
 En los errores de validación (400) se agrega `detalles`, con el mensaje de cada campo inválido.
