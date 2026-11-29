@@ -46,7 +46,7 @@ Tabla `despachos` (entidad `Despacho`). Hibernate la crea al iniciar (`ddl-auto:
 | fecha_despacho | timestamp | se completa al despachar |
 
 ## Endpoints
-Base: `http://localhost:8084` (o `http://localhost:8080` a través de ms-gateway). Los despachos se
+Base: `http://localhost:8084`. A través de ms-gateway (`http://localhost:8080`) todas las rutas piden el JWT de un `OPERARIO`. Los despachos se
 identifican por el id de la orden.
 
 | Método | Ruta | Qué hace | Respuestas |
@@ -80,7 +80,7 @@ En los errores de validación (400) se agrega `detalles`, con el mensaje de cada
 
 ### 2. Clonar el repositorio
 ```bash
-git clone https://github.com/oLUCX/ms-picking-despacho.git
+git clone https://github.com/Caso-Bodega/ms-picking-despacho.git
 cd ms-picking-despacho
 ```
 
@@ -133,6 +133,39 @@ Todo tiene un valor por defecto para desarrollo local y se puede cambiar con var
 - `DespachoServiceTest` (JUnit 5 + Mockito): duplicados, orden del ciclo de vida, transportista obligatorio
   y formato del tracking.
 - `PickingControllerTest` (MockMvc): códigos HTTP, validaciones y formato de error.
+
+## Docker
+La imagen se construye con el `Dockerfile` de la raíz, en dos etapas:
+
+| Etapa | Imagen base | Qué hace |
+|---|---|---|
+| build | `eclipse-temurin:17-jdk-alpine` | Baja las dependencias (capa que se reutiliza mientras no cambie `pom.xml`), compila y separa el `.jar` en capas |
+| final | `eclipse-temurin:17-jre-alpine` | Solo el JRE y la aplicación en 4 capas, ejecutada por el usuario sin privilegios `bodega` |
+
+Buenas prácticas aplicadas: imagen final de unos 110 MB sin JDK ni código fuente, `.dockerignore` para que el
+contexto de build sea chico, usuario no root, `HEALTHCHECK` contra `/actuator/health/liveness`, apagado
+ordenado (`server.shutdown: graceful`) y la JVM ajustada al límite de memoria del contenedor
+(`-XX:MaxRAMPercentage`).
+
+```bash
+docker build -t ms-picking-despacho .
+docker run -p 8084:8084 -e DB_URL=jdbc:postgresql://host.docker.internal:5432/bodeganube_picking ms-picking-despacho
+```
+Para levantar el sistema completo (5 microservicios + PostgreSQL) se usa `docker compose up -d --build` en
+[bodeganube-infra](https://github.com/Caso-Bodega/bodeganube-infra). En Docker Swarm las contraseñas llegan como
+secretos en `/run/secrets` y Spring las lee con `spring.config.import=optional:configtree:/run/secrets/`.
+
+## CI/CD (GitHub Actions)
+Pipeline en `.github/workflows/ci-cd.yml`:
+
+| Evento | Etapas |
+|---|---|
+| Pull request a `develop` o `main` | **1. Build y test**: `./mvnw verify` con JDK 17; el reporte de pruebas queda como artefacto |
+| Push a `develop` | 1 + **2. Imagen**: publica `ghcr.io/caso-bodega/ms-picking-despacho:develop` en GitHub Container Registry |
+| Push a `main` (merge del PR) | 1 + 2 (etiquetas `latest` y `sha-<commit>`) + **3. Despliegue**: `docker service update` en el clúster Swarm de AWS (rolling update con rollback automático) y verificación de `http://<manager>:8080/estado/ms-picking-despacho` |
+
+La etiqueta `sha-<commit>` dice exactamente qué commit corre en el clúster (trazabilidad). La etapa 3 usa los
+secretos de la organización `SWARM_HOST` y `SWARM_SSH_KEY`; si no existen, se omite con una advertencia.
 
 ## Ramas
 `main` tiene la versión entregada, `develop` integra el trabajo en curso y cada cambio entra desde una
